@@ -1,0 +1,13 @@
+{
+  "python.analysis.exclude": [
+    "**/outputs/**",
+    "**/__pycache__/**"
+  ],
+  "files.watcherExclude": {
+    "**/outputs/**": true,
+    "**/__pycache__/**": true
+  },
+  "files.associations": {
+    "quantization-configurations*": "jsonc"
+  }
+}

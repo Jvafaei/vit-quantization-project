@@ -1,0 +1,162 @@
+{
+  "trials": 20,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "a_shape": [
+    256,
+    128
+  ],
+  "b_shape": [
+    128,
+    64
+  ],
+  "output_quantization": false,
+  "results": [
+    {
+      "bits": 4,
+      "a_method": "tensor",
+      "b_method": "tensor",
+      "relative_error_percent_mean": 38.149385229954255,
+      "relative_error_percent_std": 8.201637922665173
+    },
+    {
+      "bits": 4,
+      "a_method": "tensor",
+      "b_method": "column",
+      "relative_error_percent_mean": 29.466624974729562,
+      "relative_error_percent_std": 7.0346023745196895
+    },
+    {
+      "bits": 4,
+      "a_method": "tensor",
+      "b_method": "power2",
+      "relative_error_percent_mean": 30.95987857732689,
+      "relative_error_percent_std": 6.979947044948763
+    },
+    {
+      "bits": 4,
+      "a_method": "column",
+      "b_method": "tensor",
+      "relative_error_percent_mean": 28.151373559729848,
+      "relative_error_percent_std": 5.60924805291679
+    },
+    {
+      "bits": 4,
+      "a_method": "column",
+      "b_method": "column",
+      "relative_error_percent_mean": 15.164898620191924,
+      "relative_error_percent_std": 3.4131876208333805
+    },
+    {
+      "bits": 4,
+      "a_method": "column",
+      "b_method": "power2",
+      "relative_error_percent_mean": 17.627943285316327,
+      "relative_error_percent_std": 3.9516608138691076
+    },
+    {
+      "bits": 4,
+      "a_method": "power2",
+      "b_method": "tensor",
+      "relative_error_percent_mean": 30.067679355317228,
+      "relative_error_percent_std": 5.873859236221588
+    },
+    {
+      "bits": 4,
+      "a_method": "power2",
+      "b_method": "column",
+      "relative_error_percent_mean": 18.292589821412435,
+      "relative_error_percent_std": 3.8662578458297587
+    },
+    {
+      "bits": 4,
+      "a_method": "power2",
+      "b_method": "power2",
+      "relative_error_percent_mean": 20.515792106704012,
+      "relative_error_percent_std": 4.346577808730975
+    },
+    {
+      "bits": 3,
+      "a_method": "tensor",
+      "b_method": "tensor",
+      "relative_error_percent_mean": 72.99480087995725,
+      "relative_error_percent_std": 13.843870452880669
+    },
+    {
+      "bits": 3,
+      "a_method": "tensor",
+      "b_method": "column",
+      "relative_error_percent_mean": 58.68470438065433,
+      "relative_error_percent_std": 14.887423033912041
+    },
+    {
+      "bits": 3,
+      "a_method": "tensor",
+      "b_method": "power2",
+      "relative_error_percent_mean": 62.98387937264444,
+      "relative_error_percent_std": 14.656473023002523
+    },
+    {
+      "bits": 3,
+      "a_method": "column",
+      "b_method": "tensor",
+      "relative_error_percent_mean": 56.565741731744104,
+      "relative_error_percent_std": 10.460234127154612
+    },
+    {
+      "bits": 3,
+      "a_method": "column",
+      "b_method": "column",
+      "relative_error_percent_mean": 35.79717883758907,
+      "relative_error_percent_std": 8.285668693549916
+    },
+    {
+      "bits": 3,
+      "a_method": "column",
+      "b_method": "power2",
+      "relative_error_percent_mean": 41.762837861075056,
+      "relative_error_percent_std": 9.31490967774392
+    },
+    {
+      "bits": 3,
+      "a_method": "power2",
+      "b_method": "tensor",
+      "relative_error_percent_mean": 62.385668235661015,
+      "relative_error_percent_std": 11.358335475641518
+    },
+    {
+      "bits": 3,
+      "a_method": "power2",
+      "b_method": "column",
+      "relative_error_percent_mean": 43.788224022257,
+      "relative_error_percent_std": 9.651633383658291
+    },
+    {
+      "bits": 3,
+      "a_method": "power2",
+      "b_method": "power2",
+      "relative_error_percent_mean": 49.22688173718498,
+      "relative_error_percent_std": 10.634521645608606
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "files.watcherExclude": {
+    "**/layerwise-teacher-targets/**": true,
+    "**/outputs/**": true,
+    "**/__pycache__/**": true
+  },
+  "files.exclude": {
+    "**/layerwise-teacher-targets": true,
+    "**/outputs": true
+  },
+  "search.exclude": {
+    "**/layerwise-teacher-targets/**": true,
+    "**/outputs/**": true
+  },
+  "python.analysis.exclude": [
+    "**/outputs/**",
+    "**/__pycache__/**"
+  ],
+  "files.associations": {
+    "quantization-configurations*": "jsonc"
+  }
+}

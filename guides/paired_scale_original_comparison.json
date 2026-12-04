@@ -1,0 +1,94 @@
+{
+  "trials": 20,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "a_shape": [
+    256,
+    128
+  ],
+  "b_shape": [
+    128,
+    64
+  ],
+  "inputs": "identical to column_scale_matmul_experiment.py; both matrices have heterogeneous normal columns",
+  "baseline_b_quantization": "per_column",
+  "paired_b_quantization": "paired per_row",
+  "results": [
+    {
+      "bits": 4,
+      "method": "tensor",
+      "relative_error_percent_mean": 29.466624974729562,
+      "relative_error_percent_std": 7.0346023745196895,
+      "cosine_similarity_mean": 0.9573054692807725
+    },
+    {
+      "bits": 4,
+      "method": "column",
+      "relative_error_percent_mean": 15.164898620191924,
+      "relative_error_percent_std": 3.4131876208333805,
+      "cosine_similarity_mean": 0.9883475872340138
+    },
+    {
+      "bits": 4,
+      "method": "power2",
+      "relative_error_percent_mean": 18.292589821412435,
+      "relative_error_percent_std": 3.8662578458297587,
+      "cosine_similarity_mean": 0.9832198913740671
+    },
+    {
+      "bits": 4,
+      "method": "paired_column_row",
+      "relative_error_percent_mean": 28.101395716934384,
+      "relative_error_percent_std": 6.234582682572774,
+      "cosine_similarity_mean": 0.9609748523504689
+    },
+    {
+      "bits": 3,
+      "method": "tensor",
+      "relative_error_percent_mean": 58.68470438065433,
+      "relative_error_percent_std": 14.887423033912041,
+      "cosine_similarity_mean": 0.8497907672242366
+    },
+    {
+      "bits": 3,
+      "method": "column",
+      "relative_error_percent_mean": 35.79717883758907,
+      "relative_error_percent_std": 8.285668693549916,
+      "cosine_similarity_mean": 0.9412928168832565
+    },
+    {
+      "bits": 3,
+      "method": "power2",
+      "relative_error_percent_mean": 43.788224022257,
+      "relative_error_percent_std": 9.651633383658291,
+      "cosine_similarity_mean": 0.9165573765860413
+    },
+    {
+      "bits": 3,
+      "method": "paired_column_row",
+      "relative_error_percent_mean": 59.627768043481275,
+      "relative_error_percent_std": 13.316026728007277,
+      "cosine_similarity_mean": 0.8486005777088771
+    }
+  ]
+}

@@ -1,0 +1,3388 @@
+{
+  "model_input": {
+    "input_bitwidth": 12,
+    "quantization_enabled": true,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_all_inputs",
+    "scaling_factor": 0.0012896922837831826,
+    "value_type": "quantized",
+    "symmetric_real_range": 2.640000104904175
+  },
+  "patch_embed.proj.weight": {
+    "embedding_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "embedding_weight_scaling_granularity": "per_tensor",
+    "embedding_weight_scaling_factor": 0.00014464163349265288,
+    "embedding_weight_scaling_mode": "calibration",
+    "enable": "enable",
+    "symmetric_real_range": 0.29608142375946045
+  },
+  "patch_embed.proj.bias": {
+    "enable": "enable",
+    "embedding_bias_bitwidth": 34,
+    "embedding_projection_multiplication_count": 768,
+    "embedding_projection_accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": 1.8654319862926955e-07,
+    "input_scaling_factor": 0.0012896922837831826
+  },
+  "patch_embed.proj.output_requant": {
+    "enable": "enable",
+    "output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "cls_token": {
+    "enable": "enable",
+    "cls_token_bitwidth": 16,
+    "input_bitwidth": 12,
+    "embedding_weight_bitwidth": 12,
+    "granularity": "per_row",
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "scaling_mode": "from_embedding_projection_output_requant",
+    "source_scale_param": "patch_embed.proj.output_requant",
+    "input_scaling_factor": 1.0,
+    "scaling_factor": "patch_embed.proj.output_requant.scaling_factor"
+  },
+  "pos_embed": {
+    "enable": "enable",
+    "pos_embed_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "from_embedding_projection_output_requant",
+    "source_scale_param": "patch_embed.proj.output_requant",
+    "scaling_factor": "patch_embed.proj.output_requant.scaling_factor"
+  },
+  "blocks.0.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.0.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.0.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.0.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00023258482181099955,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.4761011302471161
+  },
+  "blocks.0.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00023258482181099955,
+    "source_activation_scale_param": "blocks.0.norm1.output_requant",
+    "source_weight_scale_param": "blocks.0.attn.q.weight"
+  },
+  "blocks.0.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.0.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00020892142841859044,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.4276621639728546
+  },
+  "blocks.0.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00020892142841859044,
+    "source_activation_scale_param": "blocks.0.norm1.output_requant",
+    "source_weight_scale_param": "blocks.0.attn.k.weight"
+  },
+  "blocks.0.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.0.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.0002710818953204283,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.5549046397209167
+  },
+  "blocks.0.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002710818953204283,
+    "source_activation_scale_param": "blocks.0.norm1.output_requant",
+    "source_weight_scale_param": "blocks.0.attn.v.weight"
+  },
+  "blocks.0.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.0.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.0.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.0.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.0.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.0.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00018886715887113495,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.38661107420921326
+  },
+  "blocks.0.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00018886715887113495,
+    "source_activation_scale_param": "blocks.0.attn.value.requant",
+    "source_weight_scale_param": "blocks.0.attn.proj.weight"
+  },
+  "blocks.0.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.0.norm1.input_requant"
+  },
+  "blocks.0.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.0.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.0.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.0.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0002734096503339282,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.559669554233551
+  },
+  "blocks.0.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002734096503339282,
+    "source_activation_scale_param": "blocks.0.norm2.output_requant",
+    "source_weight_scale_param": "blocks.0.mlp.fc1.weight"
+  },
+  "blocks.0.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.0.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.0.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.0.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.000211154127563566,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.43223249912261963
+  },
+  "blocks.0.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.000211154127563566,
+    "source_activation_scale_param": "blocks.0.mlp.act.requant",
+    "source_weight_scale_param": "blocks.0.mlp.fc2.weight"
+  },
+  "blocks.0.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.0.norm2.input_requant"
+  },
+  "blocks.0.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.0.norm1.input_requant"
+  },
+  "blocks.1.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.1.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.1.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.1.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.0002467326263014025,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.505061686038971
+  },
+  "blocks.1.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002467326263014025,
+    "source_activation_scale_param": "blocks.1.norm1.output_requant",
+    "source_weight_scale_param": "blocks.1.attn.q.weight"
+  },
+  "blocks.1.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.1.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00033115356447176056,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.6778713464736938
+  },
+  "blocks.1.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00033115356447176056,
+    "source_activation_scale_param": "blocks.1.norm1.output_requant",
+    "source_weight_scale_param": "blocks.1.attn.k.weight"
+  },
+  "blocks.1.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.1.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.00014373208757837517,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.29421958327293396
+  },
+  "blocks.1.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00014373208757837517,
+    "source_activation_scale_param": "blocks.1.norm1.output_requant",
+    "source_weight_scale_param": "blocks.1.attn.v.weight"
+  },
+  "blocks.1.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.1.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.1.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.1.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.1.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.1.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00015478005744680638,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.31683477759361267
+  },
+  "blocks.1.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00015478005744680638,
+    "source_activation_scale_param": "blocks.1.attn.value.requant",
+    "source_weight_scale_param": "blocks.1.attn.proj.weight"
+  },
+  "blocks.1.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.1.norm1.input_requant"
+  },
+  "blocks.1.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.1.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.1.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.1.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00023315626350797907,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.47727087140083313
+  },
+  "blocks.1.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00023315626350797907,
+    "source_activation_scale_param": "blocks.1.norm2.output_requant",
+    "source_weight_scale_param": "blocks.1.mlp.fc1.weight"
+  },
+  "blocks.1.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.1.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.1.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.1.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0002069828070019534,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.42369380593299866
+  },
+  "blocks.1.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002069828070019534,
+    "source_activation_scale_param": "blocks.1.mlp.act.requant",
+    "source_weight_scale_param": "blocks.1.mlp.fc2.weight"
+  },
+  "blocks.1.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.1.norm2.input_requant"
+  },
+  "blocks.1.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.1.norm1.input_requant"
+  },
+  "blocks.2.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.2.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.2.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.2.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00017146215126697295,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.35098302364349365
+  },
+  "blocks.2.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00017146215126697295,
+    "source_activation_scale_param": "blocks.2.norm1.output_requant",
+    "source_weight_scale_param": "blocks.2.attn.q.weight"
+  },
+  "blocks.2.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.2.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00021790035713225618,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.4460420310497284
+  },
+  "blocks.2.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00021790035713225618,
+    "source_activation_scale_param": "blocks.2.norm1.output_requant",
+    "source_weight_scale_param": "blocks.2.attn.k.weight"
+  },
+  "blocks.2.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.2.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.0001261839793260702,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2582986056804657
+  },
+  "blocks.2.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001261839793260702,
+    "source_activation_scale_param": "blocks.2.norm1.output_requant",
+    "source_weight_scale_param": "blocks.2.attn.v.weight"
+  },
+  "blocks.2.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.2.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.2.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.2.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.2.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.2.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00010660057773692583,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.21821138262748718
+  },
+  "blocks.2.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00010660057773692583,
+    "source_activation_scale_param": "blocks.2.attn.value.requant",
+    "source_weight_scale_param": "blocks.2.attn.proj.weight"
+  },
+  "blocks.2.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.2.norm1.input_requant"
+  },
+  "blocks.2.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.2.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.2.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.2.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0002270229397369817,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.46471595764160156
+  },
+  "blocks.2.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002270229397369817,
+    "source_activation_scale_param": "blocks.2.norm2.output_requant",
+    "source_weight_scale_param": "blocks.2.mlp.fc1.weight"
+  },
+  "blocks.2.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.2.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.2.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.2.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0002623728035599299,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.5370771288871765
+  },
+  "blocks.2.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002623728035599299,
+    "source_activation_scale_param": "blocks.2.mlp.act.requant",
+    "source_weight_scale_param": "blocks.2.mlp.fc2.weight"
+  },
+  "blocks.2.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.2.norm2.input_requant"
+  },
+  "blocks.2.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.2.norm1.input_requant"
+  },
+  "blocks.3.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.3.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.3.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.3.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.0001586557279054747,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3247682750225067
+  },
+  "blocks.3.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001586557279054747,
+    "source_activation_scale_param": "blocks.3.norm1.output_requant",
+    "source_weight_scale_param": "blocks.3.attn.q.weight"
+  },
+  "blocks.3.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.3.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00020468387885622474,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.418987900018692
+  },
+  "blocks.3.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00020468387885622474,
+    "source_activation_scale_param": "blocks.3.norm1.output_requant",
+    "source_weight_scale_param": "blocks.3.attn.k.weight"
+  },
+  "blocks.3.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.3.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.0001263181989694958,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.25857335329055786
+  },
+  "blocks.3.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001263181989694958,
+    "source_activation_scale_param": "blocks.3.norm1.output_requant",
+    "source_weight_scale_param": "blocks.3.attn.v.weight"
+  },
+  "blocks.3.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.3.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.3.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.3.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.3.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.3.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00018991862615260136,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.388763427734375
+  },
+  "blocks.3.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00018991862615260136,
+    "source_activation_scale_param": "blocks.3.attn.value.requant",
+    "source_weight_scale_param": "blocks.3.attn.proj.weight"
+  },
+  "blocks.3.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.3.norm1.input_requant"
+  },
+  "blocks.3.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.3.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.3.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.3.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00017200020912162955,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3520844280719757
+  },
+  "blocks.3.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00017200020912162955,
+    "source_activation_scale_param": "blocks.3.norm2.output_requant",
+    "source_weight_scale_param": "blocks.3.mlp.fc1.weight"
+  },
+  "blocks.3.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.3.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.3.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.3.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00028217773526018866,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.5776178240776062
+  },
+  "blocks.3.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00028217773526018866,
+    "source_activation_scale_param": "blocks.3.mlp.act.requant",
+    "source_weight_scale_param": "blocks.3.mlp.fc2.weight"
+  },
+  "blocks.3.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.3.norm2.input_requant"
+  },
+  "blocks.3.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.3.norm1.input_requant"
+  },
+  "blocks.4.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.4.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.4.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.4.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00012514835226285382,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.25617867708206177
+  },
+  "blocks.4.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00012514835226285382,
+    "source_activation_scale_param": "blocks.4.norm1.output_requant",
+    "source_weight_scale_param": "blocks.4.attn.q.weight"
+  },
+  "blocks.4.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.4.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00015352125510274928,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.31425800919532776
+  },
+  "blocks.4.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00015352125510274928,
+    "source_activation_scale_param": "blocks.4.norm1.output_requant",
+    "source_weight_scale_param": "blocks.4.attn.k.weight"
+  },
+  "blocks.4.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.4.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.00011050126787855617,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.22619609534740448
+  },
+  "blocks.4.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00011050126787855617,
+    "source_activation_scale_param": "blocks.4.norm1.output_requant",
+    "source_weight_scale_param": "blocks.4.attn.v.weight"
+  },
+  "blocks.4.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.4.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.4.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.4.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.4.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.4.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00011338626226099981,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2321016788482666
+  },
+  "blocks.4.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00011338626226099981,
+    "source_activation_scale_param": "blocks.4.attn.value.requant",
+    "source_weight_scale_param": "blocks.4.attn.proj.weight"
+  },
+  "blocks.4.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.4.norm1.input_requant"
+  },
+  "blocks.4.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.4.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.4.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.4.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0001594642487513361,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.326423317193985
+  },
+  "blocks.4.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001594642487513361,
+    "source_activation_scale_param": "blocks.4.norm2.output_requant",
+    "source_weight_scale_param": "blocks.4.mlp.fc1.weight"
+  },
+  "blocks.4.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.4.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.4.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.4.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00017286578678304414,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.35385626554489136
+  },
+  "blocks.4.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00017286578678304414,
+    "source_activation_scale_param": "blocks.4.mlp.act.requant",
+    "source_weight_scale_param": "blocks.4.mlp.fc2.weight"
+  },
+  "blocks.4.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.4.norm2.input_requant"
+  },
+  "blocks.4.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.4.norm1.input_requant"
+  },
+  "blocks.5.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.5.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.5.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.5.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00014166910297764646,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2899966537952423
+  },
+  "blocks.5.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00014166910297764646,
+    "source_activation_scale_param": "blocks.5.norm1.output_requant",
+    "source_weight_scale_param": "blocks.5.attn.q.weight"
+  },
+  "blocks.5.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.5.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00016687952371475227,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3416023850440979
+  },
+  "blocks.5.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00016687952371475227,
+    "source_activation_scale_param": "blocks.5.norm1.output_requant",
+    "source_weight_scale_param": "blocks.5.attn.k.weight"
+  },
+  "blocks.5.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.5.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.00010959413148277144,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.22433918714523315
+  },
+  "blocks.5.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00010959413148277144,
+    "source_activation_scale_param": "blocks.5.norm1.output_requant",
+    "source_weight_scale_param": "blocks.5.attn.v.weight"
+  },
+  "blocks.5.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.5.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.5.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.5.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.5.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.5.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00011903653945000392,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.24366779625415802
+  },
+  "blocks.5.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00011903653945000392,
+    "source_activation_scale_param": "blocks.5.attn.value.requant",
+    "source_weight_scale_param": "blocks.5.attn.proj.weight"
+  },
+  "blocks.5.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.5.norm1.input_requant"
+  },
+  "blocks.5.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.5.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.5.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.5.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00018700294862681037,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3827950358390808
+  },
+  "blocks.5.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00018700294862681037,
+    "source_activation_scale_param": "blocks.5.norm2.output_requant",
+    "source_weight_scale_param": "blocks.5.mlp.fc1.weight"
+  },
+  "blocks.5.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.5.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.5.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.5.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00025055107979525223,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.5128780603408813
+  },
+  "blocks.5.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00025055107979525223,
+    "source_activation_scale_param": "blocks.5.mlp.act.requant",
+    "source_weight_scale_param": "blocks.5.mlp.fc2.weight"
+  },
+  "blocks.5.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.5.norm2.input_requant"
+  },
+  "blocks.5.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.5.norm1.input_requant"
+  },
+  "blocks.6.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.6.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.6.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.6.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00012062766607878089,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.24692483246326447
+  },
+  "blocks.6.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00012062766607878089,
+    "source_activation_scale_param": "blocks.6.norm1.output_requant",
+    "source_weight_scale_param": "blocks.6.attn.q.weight"
+  },
+  "blocks.6.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.6.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00015545759075259836,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.31822168827056885
+  },
+  "blocks.6.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00015545759075259836,
+    "source_activation_scale_param": "blocks.6.norm1.output_requant",
+    "source_weight_scale_param": "blocks.6.attn.k.weight"
+  },
+  "blocks.6.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.6.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.0001272239449784764,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.26042741537094116
+  },
+  "blocks.6.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001272239449784764,
+    "source_activation_scale_param": "blocks.6.norm1.output_requant",
+    "source_weight_scale_param": "blocks.6.attn.v.weight"
+  },
+  "blocks.6.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.6.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.6.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.6.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.6.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.6.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00012467773180795287,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2552153170108795
+  },
+  "blocks.6.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00012467773180795287,
+    "source_activation_scale_param": "blocks.6.attn.value.requant",
+    "source_weight_scale_param": "blocks.6.attn.proj.weight"
+  },
+  "blocks.6.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.6.norm1.input_requant"
+  },
+  "blocks.6.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.6.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.6.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.6.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00017952833108105307,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.36749449372291565
+  },
+  "blocks.6.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00017952833108105307,
+    "source_activation_scale_param": "blocks.6.norm2.output_requant",
+    "source_weight_scale_param": "blocks.6.mlp.fc1.weight"
+  },
+  "blocks.6.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.6.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.6.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.6.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0002527971878014487,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.5174758434295654
+  },
+  "blocks.6.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002527971878014487,
+    "source_activation_scale_param": "blocks.6.mlp.act.requant",
+    "source_weight_scale_param": "blocks.6.mlp.fc2.weight"
+  },
+  "blocks.6.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.6.norm2.input_requant"
+  },
+  "blocks.6.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.6.norm1.input_requant"
+  },
+  "blocks.7.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.7.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.7.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.7.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00015157400018480502,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3102719783782959
+  },
+  "blocks.7.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00015157400018480502,
+    "source_activation_scale_param": "blocks.7.norm1.output_requant",
+    "source_weight_scale_param": "blocks.7.attn.q.weight"
+  },
+  "blocks.7.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.7.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00017278651289667334,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.35369399189949036
+  },
+  "blocks.7.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00017278651289667334,
+    "source_activation_scale_param": "blocks.7.norm1.output_requant",
+    "source_weight_scale_param": "blocks.7.attn.k.weight"
+  },
+  "blocks.7.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.7.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.0001112426133870962,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.22771362960338593
+  },
+  "blocks.7.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001112426133870962,
+    "source_activation_scale_param": "blocks.7.norm1.output_requant",
+    "source_weight_scale_param": "blocks.7.attn.v.weight"
+  },
+  "blocks.7.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.7.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.7.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.7.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.7.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.7.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00010346052381080363,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.21178369224071503
+  },
+  "blocks.7.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00010346052381080363,
+    "source_activation_scale_param": "blocks.7.attn.value.requant",
+    "source_weight_scale_param": "blocks.7.attn.proj.weight"
+  },
+  "blocks.7.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.7.norm1.input_requant"
+  },
+  "blocks.7.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.7.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.7.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.7.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00012188667224917578,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2495020180940628
+  },
+  "blocks.7.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00012188667224917578,
+    "source_activation_scale_param": "blocks.7.norm2.output_requant",
+    "source_weight_scale_param": "blocks.7.mlp.fc1.weight"
+  },
+  "blocks.7.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.7.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.7.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.7.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00026685590562321935,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.54625403881073
+  },
+  "blocks.7.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00026685590562321935,
+    "source_activation_scale_param": "blocks.7.mlp.act.requant",
+    "source_weight_scale_param": "blocks.7.mlp.fc2.weight"
+  },
+  "blocks.7.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.7.norm2.input_requant"
+  },
+  "blocks.7.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.7.norm1.input_requant"
+  },
+  "blocks.8.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.8.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.8.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.8.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00015359553524384455,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3144100606441498
+  },
+  "blocks.8.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00015359553524384455,
+    "source_activation_scale_param": "blocks.8.norm1.output_requant",
+    "source_weight_scale_param": "blocks.8.attn.q.weight"
+  },
+  "blocks.8.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.8.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00016118733837479897,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3299504816532135
+  },
+  "blocks.8.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00016118733837479897,
+    "source_activation_scale_param": "blocks.8.norm1.output_requant",
+    "source_weight_scale_param": "blocks.8.attn.k.weight"
+  },
+  "blocks.8.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.8.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.00011443577863323322,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2342500388622284
+  },
+  "blocks.8.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00011443577863323322,
+    "source_activation_scale_param": "blocks.8.norm1.output_requant",
+    "source_weight_scale_param": "blocks.8.attn.v.weight"
+  },
+  "blocks.8.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.8.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.8.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.8.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.8.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.8.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00011145488395886591,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.22814814746379852
+  },
+  "blocks.8.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00011145488395886591,
+    "source_activation_scale_param": "blocks.8.attn.value.requant",
+    "source_weight_scale_param": "blocks.8.attn.proj.weight"
+  },
+  "blocks.8.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.8.norm1.input_requant"
+  },
+  "blocks.8.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.8.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.8.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.8.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00013317536830203267,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.27260997891426086
+  },
+  "blocks.8.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00013317536830203267,
+    "source_activation_scale_param": "blocks.8.norm2.output_requant",
+    "source_weight_scale_param": "blocks.8.mlp.fc1.weight"
+  },
+  "blocks.8.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.8.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.8.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.8.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0003207219363307161,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.6565178036689758
+  },
+  "blocks.8.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0003207219363307161,
+    "source_activation_scale_param": "blocks.8.mlp.act.requant",
+    "source_weight_scale_param": "blocks.8.mlp.fc2.weight"
+  },
+  "blocks.8.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.8.norm2.input_requant"
+  },
+  "blocks.8.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.8.norm1.input_requant"
+  },
+  "blocks.9.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.9.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.9.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.9.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 0.00011537072276510025,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.23616386950016022
+  },
+  "blocks.9.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00011537072276510025,
+    "source_activation_scale_param": "blocks.9.norm1.output_requant",
+    "source_weight_scale_param": "blocks.9.attn.q.weight"
+  },
+  "blocks.9.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.9.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00014929632821430156,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.3056095838546753
+  },
+  "blocks.9.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00014929632821430156,
+    "source_activation_scale_param": "blocks.9.norm1.output_requant",
+    "source_weight_scale_param": "blocks.9.attn.k.weight"
+  },
+  "blocks.9.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.9.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.00010771541317090443,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.22049345076084137
+  },
+  "blocks.9.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00010771541317090443,
+    "source_activation_scale_param": "blocks.9.norm1.output_requant",
+    "source_weight_scale_param": "blocks.9.attn.v.weight"
+  },
+  "blocks.9.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.9.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.9.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.9.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.9.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.9.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0001319868860445083,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2701771557331085
+  },
+  "blocks.9.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001319868860445083,
+    "source_activation_scale_param": "blocks.9.attn.value.requant",
+    "source_weight_scale_param": "blocks.9.attn.proj.weight"
+  },
+  "blocks.9.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.9.norm1.input_requant"
+  },
+  "blocks.9.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.9.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.9.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.9.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0001368083398285061,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.280046671628952
+  },
+  "blocks.9.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001368083398285061,
+    "source_activation_scale_param": "blocks.9.norm2.output_requant",
+    "source_weight_scale_param": "blocks.9.mlp.fc1.weight"
+  },
+  "blocks.9.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.9.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.9.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.9.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00029329477313907776,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.6003744006156921
+  },
+  "blocks.9.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00029329477313907776,
+    "source_activation_scale_param": "blocks.9.mlp.act.requant",
+    "source_weight_scale_param": "blocks.9.mlp.fc2.weight"
+  },
+  "blocks.9.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.9.norm2.input_requant"
+  },
+  "blocks.9.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.9.norm1.input_requant"
+  },
+  "blocks.10.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.10.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.10.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.10.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 8.896946120856154e-05,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.18212048709392548
+  },
+  "blocks.10.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 8.896946120856154e-05,
+    "source_activation_scale_param": "blocks.10.norm1.output_requant",
+    "source_weight_scale_param": "blocks.10.attn.q.weight"
+  },
+  "blocks.10.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.10.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.0001264949164043477,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2589350938796997
+  },
+  "blocks.10.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0001264949164043477,
+    "source_activation_scale_param": "blocks.10.norm1.output_requant",
+    "source_weight_scale_param": "blocks.10.attn.k.weight"
+  },
+  "blocks.10.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.10.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.00011556004103533396,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2365514039993286
+  },
+  "blocks.10.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00011556004103533396,
+    "source_activation_scale_param": "blocks.10.norm1.output_requant",
+    "source_weight_scale_param": "blocks.10.attn.v.weight"
+  },
+  "blocks.10.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.10.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.10.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.10.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.10.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.10.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00014156392858735397,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2897813618183136
+  },
+  "blocks.10.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00014156392858735397,
+    "source_activation_scale_param": "blocks.10.attn.value.requant",
+    "source_weight_scale_param": "blocks.10.attn.proj.weight"
+  },
+  "blocks.10.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.10.norm1.input_requant"
+  },
+  "blocks.10.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.10.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.10.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.10.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00012748730316590728,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.2609665095806122
+  },
+  "blocks.10.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00012748730316590728,
+    "source_activation_scale_param": "blocks.10.norm2.output_requant",
+    "source_weight_scale_param": "blocks.10.mlp.fc1.weight"
+  },
+  "blocks.10.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.10.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.10.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.10.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00036792304961927124,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.7531384825706482
+  },
+  "blocks.10.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00036792304961927124,
+    "source_activation_scale_param": "blocks.10.mlp.act.requant",
+    "source_weight_scale_param": "blocks.10.mlp.fc2.weight"
+  },
+  "blocks.10.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.10.norm2.input_requant"
+  },
+  "blocks.10.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.10.norm1.input_requant"
+  },
+  "blocks.11.norm1.input_requant": {
+    "enable": "enable",
+    "layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.11.norm1": {
+    "layernorm_function": "original"
+  },
+  "blocks.11.norm1.output_requant": {
+    "enable": "enable",
+    "layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.11.attn.q.weight": {
+    "enable": "enable",
+    "wq_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wq_weight_scaling_granularity": "per_tensor",
+    "wq_weight_scaling_factor": 9.17469735953886e-05,
+    "wq_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.18780605494976044
+  },
+  "blocks.11.attn.q.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 9.17469735953886e-05,
+    "source_activation_scale_param": "blocks.11.norm1.output_requant",
+    "source_weight_scale_param": "blocks.11.attn.q.weight"
+  },
+  "blocks.11.attn.q.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.11.attn.k.weight": {
+    "enable": "enable",
+    "wk_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wk_weight_scaling_granularity": "per_tensor",
+    "wk_weight_scaling_factor": 0.00013394589009492293,
+    "wk_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.27418723702430725
+  },
+  "blocks.11.attn.k.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00013394589009492293,
+    "source_activation_scale_param": "blocks.11.norm1.output_requant",
+    "source_weight_scale_param": "blocks.11.attn.k.weight"
+  },
+  "blocks.11.attn.k.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.11.attn.v.weight": {
+    "enable": "enable",
+    "wv_weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "wv_weight_scaling_granularity": "per_tensor",
+    "wv_weight_scaling_factor": 0.00012794311709327121,
+    "wv_weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.26189956068992615
+  },
+  "blocks.11.attn.v.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00012794311709327121,
+    "source_activation_scale_param": "blocks.11.norm1.output_requant",
+    "source_weight_scale_param": "blocks.11.attn.v.weight"
+  },
+  "blocks.11.attn.v.requant": {
+    "enable": "enable",
+    "qkv_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "qkv_scaling_granularity": "per_tensor",
+    "qkv_scaling_factor": 1.0,
+    "qkv_scaling_mode": "calibration"
+  },
+  "blocks.11.attn.qkt.requant": {
+    "enable": "enable",
+    "qkt_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.11.attn.softmax": {
+    "softmax_function": "original"
+  },
+  "blocks.11.attn.softmax.output_requant": {
+    "enable": "enable",
+    "softmax_output_bitwidth": 16,
+    "quantization_scheme": "asymmetric",
+    "signed": false,
+    "granularity": "per_tensor",
+    "softmax_output_scaling_mode": "calibration"
+  },
+  "blocks.11.attn.value.requant": {
+    "enable": "enable",
+    "attention_value_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "attention_value_scaling_mode": "calibration"
+  },
+  "blocks.11.attn.proj.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.0002504321034500875,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.5126345157623291
+  },
+  "blocks.11.attn.proj.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.0002504321034500875,
+    "source_activation_scale_param": "blocks.11.attn.value.requant",
+    "source_weight_scale_param": "blocks.11.attn.proj.weight"
+  },
+  "blocks.11.attn.proj.requant": {
+    "enable": "enable",
+    "wo_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_layernorm_input_requant",
+    "source_scale_param": "blocks.11.norm1.input_requant"
+  },
+  "blocks.11.norm2.input_requant": {
+    "enable": "enable",
+    "second_layernorm_input_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.11.norm2": {
+    "layernorm_function": "original"
+  },
+  "blocks.11.norm2.output_requant": {
+    "enable": "enable",
+    "second_layernorm_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.11.mlp.fc1.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.00019978906214965163,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.4089682102203369
+  },
+  "blocks.11.mlp.fc1.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 36,
+    "accumulation_count": 192,
+    "accumulation_bitwidth": 8,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.00019978906214965163,
+    "source_activation_scale_param": "blocks.11.norm2.output_requant",
+    "source_weight_scale_param": "blocks.11.mlp.fc1.weight"
+  },
+  "blocks.11.mlp.fc1.requant": {
+    "enable": "enable",
+    "mlp_fc1_output_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.11.mlp.act": {
+    "gelu_function": "I_ViT_gelu"
+  },
+  "blocks.11.mlp.act.requant": {
+    "enable": "enable",
+    "gelu_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration"
+  },
+  "blocks.11.mlp.fc2.weight": {
+    "enable": "enable",
+    "weight_bitwidth": 12,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "weight_scaling_granularity": "per_tensor",
+    "weight_scaling_factor": 0.000401654765264663,
+    "weight_scaling_mode": "calibration",
+    "symmetric_real_range": 0.8221873044967651
+  },
+  "blocks.11.mlp.fc2.bias": {
+    "enable": "enable",
+    "bias_bitwidth": 38,
+    "accumulation_count": 768,
+    "accumulation_bitwidth": 10,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "activation_scaling_factor": 1.0,
+    "scaling_factor": 0.000401654765264663,
+    "source_activation_scale_param": "blocks.11.mlp.act.requant",
+    "source_weight_scale_param": "blocks.11.mlp.fc2.weight"
+  },
+  "blocks.11.mlp.fc2.requant": {
+    "enable": "enable",
+    "mlp_fc2_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_factor": "from_second_layernorm_input_requant",
+    "source_scale_param": "blocks.11.norm2.input_requant"
+  },
+  "blocks.11.output_requant": {
+    "enable": "enable",
+    "transformer_output_bitwidth": 16,
+    "quantization_scheme": "symmetric",
+    "signed": true,
+    "granularity": "per_tensor",
+    "scaling_mode": "calibration",
+    "scaling_factor": 1.0,
+    "source_config_param": "blocks.11.norm1.input_requant"
+  }
+}

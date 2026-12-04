@@ -1,0 +1,240 @@
+{
+  "model": {
+    "model-name": "deit_tiny",  // "deit_base", "deit_small", "deit_tiny", "vit_base", "vit_small", "vit_tiny".
+    "timm-model-name": null,  // "deit_base_patch16_224", "deit_small_patch16_224", "deit_tiny_patch16_224", "vit_base_patch16_224", "vit_small_patch16_224", "vit_tiny_patch16_224", or null (use model-name).
+    "num-classes": 1000,  // positive integer matching the dataset class count.
+    "pretrained": true,  // true or false.
+    "initialize-scales-from-model": true,  // true or false.
+    "activate-all-quantization": "enable"  // "enable", "disable".
+  },
+  "global_quantization": {
+    "weight_bitwidth": 8,  // null or integer >= 2; applies where an individual weight/input bitwidth is null.
+    "scaling-granuality-level": "fine grain",  // "coarse graine" or "fine grain"; descriptive run metadata.
+    "scaling_mode": "trainable"  // "calibration", "trainable", or null (use each CLI default); individual non-null modes take priority.
+  },
+
+  "quantization": {
+    "input-quantization": "enable",  // "enable", "disable".
+    "input-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "input-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per flattened patch, shared across batch and features.
+    "input-scaling-mode": null,  // "calibration", "trainable", "fixed", or null (inherit global scaling_mode, then CLI default).
+    "input-scaling-factor": 1.0,  // finite positive number; used directly in fixed input scaling mode.
+
+    "embedding-weight-quantization": "enable",  // "enable", "disable".
+    "embedding-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "embedding-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "embedding-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "embedding-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "embedding-bias-quantization": "enable",  // "enable", "disable".
+    "embedding-bias-scaling-mode": "detached",  // "detached" or "trainable"; null inherits the global mode, which must resolve to one of these values.
+
+    "embedding-projection-output-requant": "enable",  // "enable", "disable".
+    "embedding-projection-output-quantization-mode": "independent",  // "independent", "dependent".
+    "embedding-projection-output-bitwidth": 16,  // integer >= 2; activation quantization bitwidth.
+    "embedding-projection-output-scaling-granularity": "per_column",  // "per_tensor", "per_column". In dependent mode the effective granularity is inherited from input and weight scales.
+    "embedding-projection-output-scaling-mode": null,  // independent: "calibration" or "trainable"; dependent: "detached" or "trainable". null inherits the global mode, which must be valid for the selected quantization mode.
+    "embedding-projection-output-exponent-bitwidth": 4,  // integer from 1 to 6; unsigned exponents range from 0 to 2^n-1; used in dependent mode.
+
+    "cls-token-quantization": "enable",  // "enable", "disable".
+    "cls-token-scaling-mode": "detached",  // "detached", "trainable" for shared accumulator scales when output requant is disabled; enabled requant inherits its mode; patch-row sources initialize independently learned CLS scales.
+
+    "pos-embed-quantization": "enable",  // "enable", "disable".
+    "pos-embed-scaling-mode": "detached",  // "detached", "trainable"; share concatenated-token scales from output requantization or the patch accumulator/CLS; optionally pass scale gradients to their learnable source parameters.
+
+    // -----------------------------------------------------------------------------
+
+    "first-layernorm-input-requant": "enable",  // "enable", "disable".
+    "first-layernorm-input-bitwidth": 16,  // integer >= 2; activation quantization bitwidth.
+    "first-layernorm-input-scaling-granularity": "per_tensor",  // "per_tensor", "per_row".
+    "first-layernorm-input-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+
+    "first-layernorm-function-assignment-mode": "global",  // "global", "standalone".
+    "first-layernorm-default-function": "I_ViT_layernorm",  // "original", "I_ViT_layernorm", "I_BERT_layernorm", "Model_2".
+    "standalone-layernorm-function-overrides": null,  // null or a JSON object/list of block function overrides; used with standalone assignment mode.
+
+    "first-layernorm-output-requant": "enable",  // "enable", "disable".
+    "first-layernorm-output-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "first-layernorm-output-scaling-granularity": "per_tensor",  // "per_tensor", "per_row". shared-scale-power-of-two derives per_column scales.
+    "first-layernorm-output-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "first-layernorm-output-quantization-scheme": "uniform",  // "uniform", "shared-scale-power-of-two".
+    "first-layernorm-output-exponent-bitwidth": 4,  // 1, 2, 3, 4, 5, 6.
+    "first-layernorm-output-scaling-initialization-multiplier": 1.0,  // finite positive number; multiplies the first-batch scale initialization.
+
+    "wq-weight-quantization": "enable",  // "enable", "disable".
+    "wq-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "wq-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "wq-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "wq-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "wq-bias-quantization": "enable",  // "enable", "disable".
+
+    "wk-weight-quantization": "enable",  // "enable", "disable".
+    "wk-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "wk-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "wk-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "wk-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "wk-bias-quantization": "enable",  // "enable", "disable".
+
+    "wv-weight-quantization": "enable",  // "enable", "disable".
+    "wv-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "wv-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "wv-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "wv-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "wv-bias-quantization": "enable",  // "enable", "disable".
+
+    "q-requant": "enable",  // "enable", "disable".
+    "q-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "q-scaling-granularity": "per_tensor",  // "per_row_per_head", "per_head", "per_row_per_tensor", "per_tensor".
+    "q-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "q-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "k-requant": "enable",  // "enable", "disable".
+    "k-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "k-scaling-granularity": "per_tensor",  // "per_row_per_head", "per_head", "per_tensor", "per_row_per_tensor".
+    "k-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "k-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "v-requant": "enable",  // "enable", "disable".
+    "v-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "v-scaling-granularity": "per_tensor",  // "per_tensor", "per_column", "per_head".
+    "v-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "v-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "qkt-requant": "enable",  // "enable", "disable".
+    "qkt-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "qkt-scaling-granularity": "per_tensor",  // "per_tensor", "per_head", "per_row_per_tensor", "per_row_per_head".
+    "qkt-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+
+    "softmax-function-assignment-mode": "global",  // "global", "standalone".
+    "softmax-default-function": "I_ViT_softmax_unsigned",  // "original", "I_ViT_softmax", "I_ViT_softmax_unsigned", "I_BERT_softmax", "Model_2".
+    "standalone-softmax-function-overrides": null,  // null or a JSON object/list of block function overrides; used with standalone assignment mode.
+
+    "softmax-output-requant": "enable",  // "enable", "disable".
+    "softmax-output-bitwidth": 16,  // integer >= 2; activation quantization bitwidth.
+    "softmax-output-scaling-granularity": "per_tensor",  // "per_tensor", "per_head", "per_channel".
+    "softmax-output-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "softmax-output-quantization-scheme": "uniform",  // "uniform", "logarithmic".
+    "softmax-output-scaling-initialization-multiplier": 1.0,  // finite positive number; multiplies the first-batch scale initialization.
+
+    "attention-value-requant": "enable",  // "enable", "disable".
+    "attention-value-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "attention-value-scaling-granularity": "per_tensor",  // "per_tensor".
+    "attention-value-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+
+    "wo-weight-quantization": "enable",  // "enable", "disable".
+    "wo-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "wo-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "wo-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "wo-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "wo-bias-quantization": "enable",  // "enable", "disable".
+
+    "wo-output-requant": "enable",  // "enable", "disable".
+
+    "second-layernorm-input-requant": "enable",  // "enable", "disable".
+    "second-layernorm-input-bitwidth": 16,  // integer >= 2; activation quantization bitwidth.
+    "second-layernorm-input-scaling-granularity": "per_tensor",  // "per_tensor", "per_row".
+    "second-layernorm-input-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+
+    "second-layernorm-function-assignment-mode": "global",  // "global", "standalone".
+    "second-layernorm-default-function": "I_ViT_layernorm",  // "original", "I_ViT_layernorm", "I_BERT_layernorm", "Model_2".
+    "standalone-second-layernorm-function-overrides": null,  // null or a JSON object/list of block function overrides; used with standalone assignment mode.
+
+    "second-layernorm-output-requant": "enable",  // "enable", "disable".
+    "second-layernorm-output-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "second-layernorm-output-scaling-granularity": "per_tensor",  // "per_tensor", "per_row". shared-scale-power-of-two derives per_column scales.
+    "second-layernorm-output-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "second-layernorm-output-quantization-scheme": "uniform",  // "uniform", "shared-scale-power-of-two".
+    "second-layernorm-output-exponent-bitwidth": 4,  // 1, 2, 3, 4, 5, 6.
+    "second-layernorm-output-scaling-initialization-multiplier": 1.0,  // finite positive number; multiplies the first-batch scale initialization.
+
+    "mlp-fc1-weight-quantization": "enable",  // "enable", "disable".
+    "mlp-fc1-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "mlp-fc1-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "mlp-fc1-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "mlp-fc1-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "mlp-fc1-bias-quantization": "enable",  // "enable", "disable".
+
+    "mlp-fc1-output-requant": "enable",  // "enable", "disable".
+    "mlp-fc1-output-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "mlp-fc1-output-scaling-granularity": "per_tensor",  // "per_tensor", "per_column".
+    "mlp-fc1-output-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+
+    "gelu-function-assignment-mode": "global",  // "global", "standalone".
+    "gelu-default-function": "I_ViT_gelu",  // "original", "I_ViT_gelu", "I_BERT_gelu", "Model_2".
+    "standalone-gelu-function-overrides": null,  // null or a JSON object/list of block function overrides; used with standalone assignment mode.
+
+    "gelu-output-requant": "enable",  // "enable", "disable".
+    "gelu-output-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "gelu-output-scaling-granularity": "per_tensor",  // "per_tensor".
+    "gelu-output-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "gelu-output-quantization-scheme": "uniform",  // "uniform", "signed-logarithmic", "unsigned-logarithmic".
+    "gelu-output-scaling-initialization-multiplier": 1.0,  // finite positive number; multiplies the first-batch scale initialization.
+
+    "mlp-fc2-weight-quantization": "enable",  // "enable", "disable".
+    "mlp-fc2-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "mlp-fc2-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "mlp-fc2-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "mlp-fc2-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "mlp-fc2-bias-quantization": "enable",  // "enable", "disable".
+
+    "mlp-fc2-output-requant": "enable",  // "enable", "disable".
+
+    "output-layernorm-input-requant": "enable",  // "enable", "disable".
+    "output-layernorm-input-bitwidth": 16,  // integer >= 2; activation quantization bitwidth.
+    "output-layernorm-input-scaling-granularity": "per_tensor",  // "per_tensor", "per_channel".
+    "output-layernorm-input-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+
+    "output-layernorm-default-function": "I_ViT_layernorm",  // "original", "I_ViT_layernorm", "I_BERT_layernorm", "Model_2".
+
+    "output-layernorm-output-requant": "enable",  // "enable", "disable".
+    "output-layernorm-output-bitwidth": 8,  // integer >= 2; activation quantization bitwidth.
+    "output-layernorm-output-scaling-granularity": "per_row",  // "per_tensor", "per_column", "per_row". shared-scale-power-of-two derives per_column scales.
+    "output-layernorm-output-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "output-layernorm-output-quantization-scheme": "uniform",  // "uniform", "shared-scale-power-of-two".
+    "output-layernorm-output-exponent-bitwidth": 4,  // 1, 2, 3, 4, 5, 6.
+    "output-layernorm-output-scaling-initialization-multiplier": 1.0,  // finite positive number; multiplies the first-batch scale initialization.
+
+    "output-fc-weight-quantization": "enable",  // "enable", "disable".
+    "output-fc-weight-bitwidth": null,  // integer >= 2, or null (inherit global weight_bitwidth, then CLI default).
+    "output-fc-weight-scaling-granularity": "per_row",  // "per_tensor", "per_row". per_row means one scale per weight output row/filter.
+    "output-fc-weight-scaling-mode": null,  // "calibration", "trainable", or null (inherit global scaling_mode, then CLI default).
+    "output-fc-weight-scaling-factor": 1.0,  // finite positive number or a JSON list of scales matching the selected granularity; calibration/trainable modes initialize from observed values.
+
+    "output-fc-bias-quantization": "enable"  // "enable", "disable".
+  },
+  "training": {
+    "epochs": 40,  // positive integer; number of end-to-end epochs in the main trainer.
+    "learning_rate": 5e-07,  // finite positive number; base AdamW learning rate.
+    "theta_learning_rate_multiplier": 1000.0,  // null (1000x) or finite positive number; multiplier for exponent parameters.
+    "scaling_factor_learning_rate_multiplier": null,  // null (1x) or finite positive number; multiplier for trainable scaling factors.
+    "train_batch_size": 128,  // positive integer; images per training batch.
+    "training_early_stop_batch": null,  // null (all batches) or positive integer; maximum batches per epoch.
+    "training_early_stop_epoch": null,  // null (configured epoch limits) or positive integer; epoch cap.
+    "max_train_images": 2000,  // null (all training images) or positive integer.
+    "max_validation_images": 1000  // null (all validation images) or positive integer.
+  },
+  "data": {
+    "dataset_root": "auto",  // "auto" or a path string; auto uses IMAGENET_ROOT or the project dataset default.
+    "train_directory": "ILSVRC/Data/CLS-LOC/train",  // path string, absolute or relative to dataset_root; ImageFolder training directory.
+    "validation_directory": "val"  // path string, absolute or relative to dataset_root; ImageFolder validation directory.
+  },
+  "runtime": {
+    "device": "auto",  // "auto" or a PyTorch device string such as "cuda", "cuda:0", or "cpu".
+    "num_workers": "auto",  // "auto" or integer >= 0; 0 loads data in the main process.
+    "validation_batch_size": 32,  // positive integer; images per validation batch.
+    "use_amp": false,  // false is required for the current QAT training workflow.
+    "output_directory": "auto",  // "auto" or a path string; auto uses the submitted run directory.
+    "save_outputs": "auto"  // "auto", true, or false; VIT_NO_SAVE=1 also disables saving.
+  },
+  "display": {
+    "hide-parameter-table": true,  // true or false.
+    "no-color": true,  // true or false.
+    "disable-warning-print": true  // true or false.
+  }
+}

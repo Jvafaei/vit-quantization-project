@@ -1,0 +1,11 @@
+{
+  "validation_dir": "/content/imagenet_extracted/imagenet/val",
+  "images_evaluated": 50000,
+  "dataset_images": 50000,
+  "top1_correct": 35807,
+  "top5_correct": 45388,
+  "top1_accuracy": 0.71614,
+  "top5_accuracy": 0.90776,
+  "top1_accuracy_percent": 71.614,
+  "top5_accuracy_percent": 90.776
+}

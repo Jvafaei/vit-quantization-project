@@ -1,0 +1,199 @@
+{
+  "model": {
+    "model-name": "deit_tiny",
+    "timm-model-name": null,
+    "num-classes": 1000,
+    "pretrained": true,
+    "initialize-scales-from-model": true,
+    "activate-all-quantization": "enable"
+  },
+  "global_quantization": {
+    "scaling_mode": "trainable",
+    "weight_bitwidth": 8,
+    "scaling-granuality-level": "fine grain"
+  },
+
+  "quantization": {
+    "input-bitwidth": null,
+    "use-quantized-input-values": "enable",
+    "input-scaling-mode": null,
+    "input-scaling-factor": 1.0,
+    "input-scaling-granularity": "per_tensor",
+
+    "embedding-weight-bitwidth": null,
+    "embedding-weight-quantization": "enable",
+    "embedding-weight-scaling-factor": 1.0,
+    "embedding-weight-scaling-mode": null,
+    "embedding-weight-scaling-granularity": "per_row",
+    "embedding-bias-quantization": "enable",
+
+    "embedding-projection-output-bitwidth": 8,
+    "embedding-projection-output-requant": "enable",
+    "embedding-projection-output-scaling-mode": null,
+    "embedding-projection-output-scaling-granularity": "per_column",
+
+    "cls-token-quantization": "enable",
+
+    "pos-embed-quantization": "enable",
+
+    "first-layernorm-input-bitwidth": 8,
+    "first-layernorm-input-requant": "enable",
+    "first-layernorm-input-scaling-mode": null,
+    "first-layernorm-input-scaling-granularity": "per_row",
+    "first-layernorm-function-assignment-mode": "global",
+    "first-layernorm-default-function": "I_ViT_layernorm",
+    "standalone-layernorm-function-overrides": null,
+    "first-layernorm-output-bitwidth": 8,
+    "first-layernorm-output-requant": "enable",
+    "first-layernorm-output-scaling-mode": null,
+    "first-layernorm-output-scaling-granularity": "per_tensor",
+
+    "wq-weight-bitwidth": null,
+    "wq-weight-quantization": "enable",
+    "wq-weight-scaling-factor": 1.0,
+    "wq-weight-scaling-mode": null,
+    "wq-weight-scaling-granularity": "per_row",
+    "wq-bias-quantization": "enable",
+
+    "wk-weight-bitwidth": null,
+    "wk-weight-quantization": "enable",
+    "wk-weight-scaling-factor": 1.0,
+    "wk-weight-scaling-mode": null,
+    "wk-weight-scaling-granularity": "per_row",
+    "wk-bias-quantization": "enable",
+
+    "wv-weight-bitwidth": null,
+    "wv-weight-quantization": "enable",
+    "wv-weight-scaling-factor": 1.0,
+    "wv-weight-scaling-mode": null,
+    "wv-weight-scaling-granularity": "per_row",
+    "wv-bias-quantization": "enable",
+
+    "q-bitwidth": 8,
+    "q-requant": "enable",
+    "q-scaling-factor": 1.0,
+    "q-scaling-mode": null,
+    "q-scaling-granularity": "per_head",
+
+    "k-bitwidth": 8,
+    "k-requant": "enable",
+    "k-scaling-factor": 1.0,
+    "k-scaling-mode": null,
+    "k-scaling-granularity": "per_head",
+
+    "v-bitwidth": 8,
+    "v-requant": "enable",
+    "v-scaling-factor": 1.0,
+    "v-scaling-mode": null,
+    "v-scaling-granularity": "per_tensor",
+
+    "qkt-bitwidth": 8,
+    "qkt-requant": "enable",
+    "qkt-scaling-mode": null,
+    "qkt-scaling-granularity": "per_head",
+
+    "softmax-function-assignment-mode": "global",
+    "softmax-default-function": "I_ViT_softmax_unsigned",
+    "standalone-softmax-function-overrides": null,
+    "softmax-output-bitwidth": 8,
+    "softmax-output-requant": "disable",
+    "softmax-output-scaling-mode": null,
+    "softmax-output-scaling-granularity": "per_tensor",
+
+    "attention-value-bitwidth": 8,
+    "attention-value-requant": "enable",
+    "attention-value-scaling-mode": null,
+    "attention-value-scaling-granularity": "per_tensor",
+
+    "wo-weight-bitwidth": null,
+    "wo-weight-quantization": "enable",
+    "wo-weight-scaling-factor": 1.0,
+    "wo-weight-scaling-mode": null,
+    "wo-weight-scaling-granularity": "per_row",
+    "wo-bias-quantization": "enable",
+    "wo-output-requant": "enable",
+
+    "second-layernorm-input-bitwidth": 8,
+    "second-layernorm-input-requant": "enable",
+    "second-layernorm-input-scaling-mode": null,
+    "second-layernorm-input-scaling-granularity": "per_row",
+    "second-layernorm-function-assignment-mode": "global",
+    "second-layernorm-default-function": "I_ViT_layernorm",
+    "standalone-second-layernorm-function-overrides": null,
+    "second-layernorm-output-bitwidth": 8,
+    "second-layernorm-output-requant": "enable",
+    "second-layernorm-output-scaling-mode": null,
+    "second-layernorm-output-scaling-granularity": "per_tensor",
+
+    "mlp-fc1-weight-bitwidth": null,
+    "mlp-fc1-weight-quantization": "enable",
+    "mlp-fc1-weight-scaling-factor": 1.0,
+    "mlp-fc1-weight-scaling-mode": null,
+    "mlp-fc1-weight-scaling-granularity": "per_row",
+    "mlp-fc1-bias-quantization": "enable",
+    "mlp-fc1-output-bitwidth": 8,
+    "mlp-fc1-output-requant": "enable",
+    "mlp-fc1-output-scaling-mode": null,
+    "mlp-fc1-output-scaling-granularity": "per_tensor",
+
+    "gelu-function-assignment-mode": "global",
+    "gelu-default-function": "I_ViT_gelu",
+    "standalone-gelu-function-overrides": null,
+    "gelu-output-bitwidth": 8,
+    "gelu-output-requant": "enable",
+    "gelu-output-scaling-mode": null,
+    "gelu-output-scaling-granularity": "per_tensor",
+
+    "mlp-fc2-weight-bitwidth": null,
+    "mlp-fc2-weight-quantization": "enable",
+    "mlp-fc2-weight-scaling-factor": 1.0,
+    "mlp-fc2-weight-scaling-mode": null,
+    "mlp-fc2-weight-scaling-granularity": "per_row",
+    "mlp-fc2-bias-quantization": "enable",
+    "mlp-fc2-output-requant": "enable",
+
+    "output-layernorm-input-bitwidth": 16,
+    "output-layernorm-input-requant": "enable",
+    "output-layernorm-input-scaling-mode": null,
+    "output-layernorm-input-scaling-granularity": "per_tensor",
+    "output-layernorm-default-function": "I_ViT_layernorm",
+    "output-layernorm-output-bitwidth": 8,
+    "output-layernorm-output-requant": "enable",
+    "output-layernorm-output-scaling-mode": null,
+    "output-layernorm-output-scaling-granularity": "per_row",
+
+    "output-fc-weight-bitwidth": null,
+    "output-fc-weight-quantization": "enable",
+    "output-fc-weight-scaling-factor": 1.0,
+    "output-fc-weight-scaling-mode": null,
+    "output-fc-weight-scaling-granularity": "per_row",
+    "output-fc-bias-quantization": "enable"
+  },
+  "training": {
+    "epochs": 50,
+    "learning_rate": 5e-07,
+    "train_batch_size": 128,
+    "training_early_stop_batch": null,
+    "training_early_stop_epoch": null,
+    "max_train_images": null,
+    "max_validation_images": null
+  },
+  "data": {
+    "dataset_root": "auto",
+    "train_directory": "ILSVRC/Data/CLS-LOC/train",
+    "validation_directory": "val"
+  },
+  "runtime": {
+    "device": "auto",
+    "num_workers": "auto",
+    "validation_batch_size": 32,
+    "use_amp": false,
+    "output_directory": "auto",
+    "save_outputs": "auto"
+  },
+  "display": {
+    "hide-parameter-table": true,
+    "no-color": true,
+    "disable-warning-print": true
+  }
+}

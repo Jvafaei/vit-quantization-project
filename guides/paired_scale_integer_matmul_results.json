@@ -1,0 +1,134 @@
+{
+  "trials": 30,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "a_shape": [
+    256,
+    128
+  ],
+  "b_shape": [
+    128,
+    64
+  ],
+  "a_distribution": "column std geometrically spaced 0.05 to 5; mean uniform(-2,2)*std",
+  "b_distribution": "all entries independent standard normal",
+  "quantization": "signed symmetric, nearest rounding, observed absolute maxima, no output requantization",
+  "accumulator": "int64 verification; int32 sufficient here: K*max_integer_magnitude**2 <= 2097152 at 8 bits",
+  "paired_runtime": "integer codes multiplied and accumulated; one output scale used only to decode for error measurement",
+  "results": [
+    {
+      "bits": 8,
+      "method": "tensor_both",
+      "relative_error_percent_mean": 2.1616992612123216,
+      "relative_error_percent_std": 0.21223100215667154,
+      "cosine_similarity_mean": 0.9997645235098683
+    },
+    {
+      "bits": 8,
+      "method": "column_both",
+      "relative_error_percent_mean": 0.8723518501990083,
+      "relative_error_percent_std": 0.054183459214198176,
+      "cosine_similarity_mean": 0.9999618809321259
+    },
+    {
+      "bits": 8,
+      "method": "power2_column_both",
+      "relative_error_percent_mean": 1.194279924841106,
+      "relative_error_percent_std": 0.07932174330888712,
+      "cosine_similarity_mean": 0.9999286368247873
+    },
+    {
+      "bits": 8,
+      "method": "paired_column_row",
+      "relative_error_percent_mean": 1.3010081270404419,
+      "relative_error_percent_std": 0.11547763757625244,
+      "cosine_similarity_mean": 0.9999148584511117
+    },
+    {
+      "bits": 4,
+      "method": "tensor_both",
+      "relative_error_percent_mean": 31.468796281470212,
+      "relative_error_percent_std": 2.5347870612621275,
+      "cosine_similarity_mean": 0.9526695984905185
+    },
+    {
+      "bits": 4,
+      "method": "column_both",
+      "relative_error_percent_mean": 15.798650584008461,
+      "relative_error_percent_std": 0.8833227150752333,
+      "cosine_similarity_mean": 0.9877762157038569
+    },
+    {
+      "bits": 4,
+      "method": "power2_column_both",
+      "relative_error_percent_mean": 22.076529172864614,
+      "relative_error_percent_std": 1.3954496211768077,
+      "cosine_similarity_mean": 0.9765503015770076
+    },
+    {
+      "bits": 4,
+      "method": "paired_column_row",
+      "relative_error_percent_mean": 23.85308532229525,
+      "relative_error_percent_std": 1.877425680603265,
+      "cosine_similarity_mean": 0.9727192546215562
+    },
+    {
+      "bits": 3,
+      "method": "tensor_both",
+      "relative_error_percent_mean": 65.03681144862183,
+      "relative_error_percent_std": 4.38491643386907,
+      "cosine_similarity_mean": 0.8181022677414657
+    },
+    {
+      "bits": 3,
+      "method": "column_both",
+      "relative_error_percent_mean": 37.61527495156556,
+      "relative_error_percent_std": 1.785055258284925,
+      "cosine_similarity_mean": 0.9363122803780971
+    },
+    {
+      "bits": 3,
+      "method": "power2_column_both",
+      "relative_error_percent_mean": 52.65368558683068,
+      "relative_error_percent_std": 3.189906590836368,
+      "cosine_similarity_mean": 0.8854956035409667
+    },
+    {
+      "bits": 3,
+      "method": "paired_column_row",
+      "relative_error_percent_mean": 55.74847186733169,
+      "relative_error_percent_std": 4.370227950600011,
+      "cosine_similarity_mean": 0.8709935292432537
+    }
+  ]
+}
